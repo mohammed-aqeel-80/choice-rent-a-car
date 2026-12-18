@@ -626,5 +626,8 @@ p.price-main{cursor:default}
 
 /* Elements with the hidden attribute stay hidden even when a rule sets display */
 [hidden]{display:none!important}
+/* Phones held upright: keep the hero car centred */
+@media (max-width:800px) and (orientation:portrait){.hero-media img{object-position:50% 25%}}
+@media (max-width:800px) and (orientation:portrait) and (max-height:640px){.hero-media img{object-position:50% 8%}}
 /* Safety net: nothing may widen the page sideways on phones */
 html{overflow-x:hidden}

@@ -27,7 +27,8 @@ const CONFIG = {
   mapQuery: '23.5954422,58.5450591',  // exact office pin (lat,lng) shown on the embedded map
   mapLink: 'https://www.google.com/maps/place/CHOICE+Rent+A+Car,+Tours+And+Travels/@23.5954422,58.5450591,19z/data=!4m6!3m5!1s0x3e91f94209ab83f5:0xee4430f808e145c6!8m2!3d23.5954422!4d58.5450591', // Google business listing
   heroImage: 'images/hero.webp',       // large screens
-  heroImageSmall: 'images/hero-sm.webp' // phones. Empty heroImage = drawn placeholder
+  heroImageSmall: 'images/hero-sm.webp', // small landscape screens. Empty heroImage = drawn placeholder
+  heroImagePortrait: 'images/hero-portrait.webp' // phones held upright: car centred in the frame
 };
 
 /* ---------- 2. CARS ----------
@@ -336,7 +337,7 @@ function setBrand(){
   if (CONFIG.logo) $('.ftr .logo-mark').innerHTML = img(CONFIG.logoLight || CONFIG.logo, 'logo-ftr');
   // Hero is above the fold, so it is not lazy-loaded. Phones get the smaller file.
   $('#heroMedia').innerHTML = CONFIG.heroImage
-    ? `<picture>${CONFIG.heroImageSmall ? `<source media="(max-width: 800px)" srcset="${esc(CONFIG.heroImageSmall)}">` : ''}<img src="${esc(CONFIG.heroImage)}" alt="" fetchpriority="high" decoding="async"></picture>`
+    ? `<picture>${CONFIG.heroImagePortrait ? `<source media="(max-width: 800px) and (orientation: portrait)" srcset="${esc(CONFIG.heroImagePortrait)}">` : ''}${CONFIG.heroImageSmall ? `<source media="(max-width: 800px)" srcset="${esc(CONFIG.heroImageSmall)}">` : ''}<img src="${esc(CONFIG.heroImage)}" alt="" fetchpriority="high" decoding="async"></picture>`
     : heroArt();
   $('#year').textContent = new Date().getFullYear();
 }
