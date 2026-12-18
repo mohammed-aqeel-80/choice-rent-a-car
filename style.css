@@ -488,14 +488,14 @@ p.price-main{cursor:default}
 .link:hover{color:var(--gold-ink);text-decoration-color:var(--gold)}
 
 /* Step indicator */
-.steps{list-style:none;margin:0 0 22px;padding:0;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);position:relative}
-.steps li{display:flex;align-items:center;gap:8px;white-space:nowrap;transition:color .4s var(--ease)}
-.steps li+li::before{content:"";width:clamp(14px,5vw,40px);height:1px;background:var(--line);margin-inline-end:2px;transition:background .4s var(--ease)}
-.steps b{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:11.5px;font-weight:600;transition:all .4s var(--ease)}
-.steps li.on{color:var(--ink)}
-.steps li.on b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.steps li.on+li.on::before,.steps li.on::before{background:var(--ink)}
-.steps li[aria-current] span{font-weight:600}
+.stepbar{list-style:none;margin:0 0 22px;padding:0;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);position:relative}
+.stepbar li{display:flex;align-items:center;gap:8px;white-space:nowrap;transition:color .4s var(--ease)}
+.stepbar li+li::before{content:"";width:clamp(14px,5vw,40px);height:1px;background:var(--line);margin-inline-end:2px;transition:background .4s var(--ease)}
+.stepbar b{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:11.5px;font-weight:600;transition:all .4s var(--ease)}
+.stepbar li.on{color:var(--ink)}
+.stepbar li.on b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.stepbar li.on+li.on::before,.stepbar li.on::before{background:var(--ink)}
+.stepbar li[aria-current] span{font-weight:600}
 
 /* Sliding steps */
 .stage{overflow:hidden;transition:height .45s var(--ease);margin-inline:-4px;padding-inline:4px}
@@ -537,7 +537,7 @@ p.price-main{cursor:default}
 /* After "Confirm": short confirmation, then thank you */
 .sheet>.sent{display:none}
 .sheet.is-sent>.sent{display:grid;place-items:center;text-align:center;gap:14px;padding:48px 8px 24px;animation:fadeUp .5s var(--ease) both}
-.sheet.is-sent>form,.sheet.is-sent>.steps{display:none}
+.sheet.is-sent>form,.sheet.is-sent>.stepbar{display:none}
 .sent-ic{width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .sent-ic svg{width:24px;height:24px;fill:none;stroke:var(--bg);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:tick .6s .15s var(--ease) forwards}
 .sent-a{font-size:17px;font-weight:500;margin:0;max-width:30ch}
@@ -605,8 +605,8 @@ p.price-main{cursor:default}
   .sent-ic svg{stroke-dashoffset:0}
 }
 @media (max-width:420px){
-  .steps{font-size:12px;gap:6px}
-  .steps li+li::before{width:10px}
+  .stepbar{font-size:12px;gap:6px}
+  .stepbar li+li::before{width:10px}
 }
 
 /* Map card (drawn map + pin; live Google map loads on top when the site runs on its own domain) */
@@ -626,3 +626,5 @@ p.price-main{cursor:default}
 
 /* Elements with the hidden attribute stay hidden even when a rule sets display */
 [hidden]{display:none!important}
+/* Safety net: nothing may widen the page sideways on phones */
+html{overflow-x:hidden}

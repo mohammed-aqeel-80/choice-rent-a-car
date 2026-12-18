@@ -655,7 +655,7 @@ let lastFocus = null;
 
 // Generic 3-step controller for a sheet: indicator, sliding stage, Back / Continue
 function stepper(root, validate, onEnter){
-  const steps = $$('.step', root), dots = $$('.steps li', root), track = $('.stage-track', root), stage = $('.stage', root);
+  const steps = $$('.step', root), dots = $$('.stepbar li', root), track = $('.stage-track', root), stage = $('.stage', root);
   const back = $('[data-back]', root), next = $('[data-next]', root), done = $('[data-done]', root), fine = $('.fine', root);
   let i = 0;
   function fit(){ stage.style.height = steps[i].offsetHeight + 'px'; }
