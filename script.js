@@ -44,14 +44,14 @@ const CONFIG = {
    Car names stay in English in every language. The list is sorted by daily price automatically. */
 const T = { sand:['#EDE6DC','#B89B72'], grey:['#E9E7E3','#5E6670'], dark:['#ECE4D8','#3A3835'], white:['#E7E2DA','#F4F1EC'], black:['#E4E1DC','#1A1A1A'], red:['#EFE4E1','#9E1B24'] };
 const CARS = [
-  { name:'Honda City',          year:'',     category:'economy', image:'images/cars/honda-city.webp',         seats:5, transmission:'auto', fuel:'petrol', daily:12, weekly:null, monthly:null, cdw:2,    shape:'sedan',   tone:T.grey },
-  { name:'Toyota Yaris',        year:'2026', category:'economy', image:'images/cars/toyota-yaris.webp',                     seats:5, transmission:'auto', fuel:'petrol', daily:13, weekly:null, monthly:null, cdw:null, shape:'hatch',   tone:T.white },
-  { name:'Toyota Corolla',      year:'2026', category:'sedan',   image:'images/cars/toyota-corolla.webp',     seats:5, transmission:'auto', fuel:'petrol', daily:14, weekly:null, monthly:null, cdw:null, shape:'sedan',   tone:T.white },
-  { name:'Honda HR-V',          year:'',     category:'suv',     image:'images/cars/honda-hrv.webp',          seats:5, transmission:'auto', fuel:'petrol', daily:17, weekly:null, monthly:null, cdw:null, shape:'suv',     tone:T.red },
-  { name:'Honda Accord',        year:'',     category:'sedan',   image:'images/cars/honda-accord.webp',       seats:5, transmission:'auto', fuel:'petrol', daily:20, weekly:null, monthly:null, cdw:2,    shape:'luxury',  tone:T.black },
-  { name:'Bestune SUV',         year:'',     category:'suv',     image:'images/cars/bestune.webp',                     seats:5, transmission:'auto', fuel:'petrol', daily:25, weekly:null, monthly:null, cdw:null, shape:'suv',     tone:T.dark },
-  { name:'Mitsubishi Montero',  year:'2024', category:'4x4',     image:'images/cars/mitsubishi-montero.webp', seats:7, transmission:'auto', fuel:'petrol', daily:35, weekly:null, monthly:null, cdw:null, shape:'offroad', tone:T.grey },
-  { name:'Toyota Land Cruiser', year:'2026', category:'4x4',     image:'images/cars/toyota-land-cruiser.webp',                     seats:7, transmission:'auto', fuel:'petrol', daily:45, weekly:null, monthly:null, cdw:4,    shape:'offroad', tone:T.sand }
+  { name:'Honda City',          year:'',     category:'economy', image:'images/cars/honda-city.webp?v=plates1',         seats:5, transmission:'auto', fuel:'petrol', daily:12, weekly:null, monthly:null, cdw:2,    shape:'sedan',   tone:T.grey },
+  { name:'Toyota Yaris',        year:'2026', category:'economy', image:'images/cars/toyota-yaris.webp?v=plates1',                     seats:5, transmission:'auto', fuel:'petrol', daily:13, weekly:null, monthly:null, cdw:null, shape:'hatch',   tone:T.white },
+  { name:'Toyota Corolla',      year:'2026', category:'sedan',   image:'images/cars/toyota-corolla.webp?v=plates1',     seats:5, transmission:'auto', fuel:'petrol', daily:14, weekly:null, monthly:null, cdw:null, shape:'sedan',   tone:T.white },
+  { name:'Honda HR-V',          year:'',     category:'suv',     image:'images/cars/honda-hrv.webp?v=plates1',          seats:5, transmission:'auto', fuel:'petrol', daily:17, weekly:null, monthly:null, cdw:null, shape:'suv',     tone:T.red },
+  { name:'Honda Accord',        year:'',     category:'sedan',   image:'images/cars/honda-accord.webp?v=plates1',       seats:5, transmission:'auto', fuel:'petrol', daily:20, weekly:null, monthly:null, cdw:2,    shape:'luxury',  tone:T.black },
+  { name:'Bestune SUV',         year:'',     category:'suv',     image:'images/cars/bestune.webp?v=plates1',                     seats:5, transmission:'auto', fuel:'petrol', daily:25, weekly:null, monthly:null, cdw:null, shape:'suv',     tone:T.dark },
+  { name:'Mitsubishi Montero',  year:'2024', category:'4x4',     image:'images/cars/mitsubishi-montero.webp?v=plates1', seats:7, transmission:'auto', fuel:'petrol', daily:35, weekly:null, monthly:null, cdw:null, shape:'offroad', tone:T.grey },
+  { name:'Toyota Land Cruiser', year:'2026', category:'4x4',     image:'images/cars/toyota-land-cruiser.webp?v=plates1',                     seats:7, transmission:'auto', fuel:'petrol', daily:45, weekly:null, monthly:null, cdw:4,    shape:'offroad', tone:T.sand }
 ].sort((a, b) => a.daily - b.daily);
 const carLabel = c => c.name + (c.year ? ' ' + c.year : '');
 
