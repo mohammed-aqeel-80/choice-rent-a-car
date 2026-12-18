@@ -92,7 +92,9 @@ const CATEGORIES = ['all','economy','sedan','suv','4x4'];
 const SCROLL_SPEED  = 0.4;   // page scroll per px of car movement (lower = faster, e.g. 0.3)
 const LERP          = 0.18;  // smoothing, 0.15-0.2 (higher = snappier)
 const SHOWCASE_MAX  = 8;     // cars in the pinned showcase; a "View all cars" card appears only if there are more
-const PIN_ON_MOBILE = true;  // false = normal swipe carousel on screens under 768px
+const PIN_ON_MOBILE = false; // false = swipe carousel on phones (under 768px); true = pinned scroll
+const AUTO_SLIDE    = true;  // swipe carousel moves to the next car by itself; swiping or tapping pauses it
+const AUTO_SLIDE_SECONDS = 4; // seconds per car
 const LANGS = [['en','EN'],['ar','AR'],['fr','FR'],['es','ES'],['zh','中文']];
 
 /* ---------- 5. TRANSLATIONS: EDIT any text ---------- */
@@ -531,6 +533,23 @@ track.addEventListener('keydown', e => {
   goTo(curIndex() + (((e.key === 'ArrowRight') !== isRTL()) ? 1 : -1));
 });
 track.addEventListener('scroll', () => { if (!PIN) requestAnimationFrame(updateFleet); }, { passive: true });
+// Auto-slide (swipe carousel only): next car every AUTO_SLIDE_SECONDS, back to the first after the last.
+// Pauses while the visitor touches, hovers or uses the arrows, when the fleet is off screen or the tab is hidden.
+(() => {
+  if (!AUTO_SLIDE || reduced) return;
+  let visible = false, pausedUntil = 0;
+  const pause = () => { pausedUntil = Date.now() + 8000; };
+  ['pointerdown', 'touchstart', 'wheel', 'focusin', 'mouseenter'].forEach(ev => track.addEventListener(ev, pause, { passive: true }));
+  ['#prev', '#next', '#filters'].forEach(sel => $(sel)?.addEventListener('click', pause));
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(track);
+  setInterval(() => {
+    if (PIN || !visible || document.hidden || Date.now() < pausedUntil || track.matches(':hover')) return;
+    if (openLayerEl() || !allDlg.hidden) return;
+    const n = $$('.card', track).length; if (n < 2) return;
+    const max = track.scrollWidth - track.clientWidth;
+    goTo(Math.abs(track.scrollLeft) >= max - 4 ? 0 : curIndex() + 1);
+  }, AUTO_SLIDE_SECONDS * 1000);
+})();
 // "Skip" jumps straight to the next section
 $('#skipFleet').addEventListener('click', e => { e.preventDefault(); $('#why').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); });
 addEventListener('resize', layoutFleet);
