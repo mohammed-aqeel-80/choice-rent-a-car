@@ -45,7 +45,7 @@ const CONFIG = {
 const T = { sand:['#EDE6DC','#B89B72'], grey:['#E9E7E3','#5E6670'], dark:['#ECE4D8','#3A3835'], white:['#E7E2DA','#F4F1EC'], black:['#E4E1DC','#1A1A1A'], red:['#EFE4E1','#9E1B24'] };
 const CARS = [
   { name:'Honda City',          year:'',     category:'economy', image:'images/cars/honda-city.webp',         seats:5, transmission:'auto', fuel:'petrol', daily:12, weekly:null, monthly:null, cdw:2,    shape:'sedan',   tone:T.grey },
-  { name:'Toyota Yaris',        year:'2026', category:'economy', image:'' /* demo */,                     seats:5, transmission:'auto', fuel:'petrol', daily:13, weekly:null, monthly:null, cdw:null, shape:'hatch',   tone:T.white },
+  { name:'Toyota Yaris',        year:'2026', category:'economy', image:'images/cars/toyota-yaris.webp',                     seats:5, transmission:'auto', fuel:'petrol', daily:13, weekly:null, monthly:null, cdw:null, shape:'hatch',   tone:T.white },
   { name:'Toyota Corolla',      year:'2026', category:'sedan',   image:'images/cars/toyota-corolla.webp',     seats:5, transmission:'auto', fuel:'petrol', daily:14, weekly:null, monthly:null, cdw:null, shape:'sedan',   tone:T.white },
   { name:'Honda HR-V',          year:'',     category:'suv',     image:'images/cars/honda-hrv.webp',          seats:5, transmission:'auto', fuel:'petrol', daily:17, weekly:null, monthly:null, cdw:null, shape:'suv',     tone:T.red },
   { name:'Honda Accord',        year:'',     category:'sedan',   image:'images/cars/honda-accord.webp',       seats:5, transmission:'auto', fuel:'petrol', daily:20, weekly:null, monthly:null, cdw:2,    shape:'luxury',  tone:T.black },
