@@ -626,6 +626,13 @@ p.price-main{cursor:default}
 
 /* Elements with the hidden attribute stay hidden even when a rule sets display */
 [hidden]{display:none!important}
+/* Delivery & collection fees, shown in step 1 */
+.del-info{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff;font-size:13.5px}
+.del-info strong{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.del-info ul{list-style:none;margin:0;padding:0}
+.del-info li{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
+.del-info li+li{border-top:1px solid var(--line)}
+.del-info b{font-weight:600;white-space:nowrap}
 /* Phones held upright: keep the hero car centred */
 @media (max-width:800px) and (orientation:portrait){.hero-media img{object-position:50% 25%}}
 @media (max-width:800px) and (orientation:portrait) and (max-height:640px){.hero-media img{object-position:50% 8%}}
