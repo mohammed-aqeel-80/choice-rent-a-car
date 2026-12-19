@@ -638,3 +638,5 @@ p.price-main{cursor:default}
 @media (max-width:800px) and (orientation:portrait) and (max-height:640px){.hero-media img{object-position:50% 8%}}
 /* Safety net: nothing may widen the page sideways on phones */
 html{overflow-x:hidden}
+
+.ftr-seo{font-size:12px;line-height:1.6;opacity:.55;max-width:720px;margin:0 0 8px}

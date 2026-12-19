@@ -17,10 +17,10 @@ const CONFIG = {
   businessName: 'Choice Rent A Car',
   logo: 'images/logo.svg',        // logo on light backgrounds. Empty = text wordmark
   logoLight: 'images/logo-white.svg', // logo on dark backgrounds (over the hero photo, footer)
-  whatsapp: '96892875116',         // international format, digits only (968 + number)
-  whatsappDisplay: '+968 9287 5116',
-  phone: '+968 2478 4223',         // landline
-  mobiles: ['+968 9177 8471'],     // other GSM numbers (the WhatsApp one is shown above)
+  whatsapp: '96890630989',         // international format, digits only (968 + number)
+  whatsappDisplay: '+968 9063 0989',
+  phone: '+968 9063 0989',         // call number (same as WhatsApp)
+  mobiles: [],                     // extra numbers, if any
   email: 'choiceho@omantel.net.om',
   address: 'Next to Oman House, Muttrah',
   address2: 'P.O. Box 951, P.C. 133, Humriya, Sultanate of Oman',
@@ -333,7 +333,7 @@ function heroArt(){
 /* ---------- Static content that depends on CONFIG ---------- */
 function setBrand(){
   $$('[data-brand]').forEach(el => { el.textContent = CONFIG.businessName; });
-  document.title = CONFIG.businessName + ' · Oman';
+  // Title is set in index.html for search engines; keep it.
   const logo = $('.logo');
   logo.setAttribute('aria-label', CONFIG.businessName);
   const [first, ...rest] = CONFIG.businessName.split(' ');
@@ -344,7 +344,7 @@ function setBrand(){
   if (CONFIG.logo) $('.ftr .logo-mark').innerHTML = img(CONFIG.logoLight || CONFIG.logo, 'logo-ftr');
   // Hero is above the fold, so it is not lazy-loaded. Phones get the smaller file.
   $('#heroMedia').innerHTML = CONFIG.heroImage
-    ? `<picture>${CONFIG.heroImagePortrait ? `<source media="(max-width: 800px) and (orientation: portrait)" srcset="${esc(CONFIG.heroImagePortrait)}">` : ''}${CONFIG.heroImageSmall ? `<source media="(max-width: 800px)" srcset="${esc(CONFIG.heroImageSmall)}">` : ''}<img src="${esc(CONFIG.heroImage)}" alt="" fetchpriority="high" decoding="async"></picture>`
+    ? `<picture>${CONFIG.heroImagePortrait ? `<source media="(max-width: 800px) and (orientation: portrait)" srcset="${esc(CONFIG.heroImagePortrait)}">` : ''}${CONFIG.heroImageSmall ? `<source media="(max-width: 800px)" srcset="${esc(CONFIG.heroImageSmall)}">` : ''}<img src="${esc(CONFIG.heroImage)}" alt="Rental SUVs on the desert dunes of Oman" fetchpriority="high" decoding="async"></picture>`
     : heroArt();
   $('#year').textContent = new Date().getFullYear();
 }
